@@ -1,11 +1,14 @@
 # Thành viên và phân công · Day 28
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
+- Tên nhóm: G03T026
+- Mã nhóm dùng cho evalkit và giao diện: G03T026
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Duy Khánh | 2A202603055 | P1 Trưởng đánh giá | T2–T3: chạy evalkit, giữ metrics_repro.md và slices.md; chủ repo, tag fixes-d28 và nop-d28; phân loại episode 1–10 |
+| Nguyễn Việt Quân | 2A202603035 | P2 Trưởng phân loại | T4: giữ triage.json, gộp và kiểm 40/40; phân loại episode 11–20 |
+| Nguyễn Thị Thúy An | 2A202603094 | P3 Trưởng sửa nhãn kiêm Điều phối | T5: giữ fixes.csv; giữ giờ, tên tệp nộp, tag và quy tắc bảo mật; phân loại episode 21–30 |
+| Lê Ngọc Bích Loan | 2A202603070 | P4 Trưởng báo cáo | T6: giữ group_report.md, decision.md, present.pdf; phân loại episode 31–40 |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
