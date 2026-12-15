@@ -147,7 +147,7 @@
   {
     "ep": "05-miss-L1502-42",
     "root_cause": "SNS",
-    "evidence": "Ở frame 41 xe này còn rất rõ, 2923 điểm, cách 4,5 m (góc −51°), và v2 bắt được. Sang frame 42–44, xe chạy tới góc 75°–86° thì còn 0 điểm (cách 11,6–44,2 m). Lý do là cả 10 frame 41–50 của seq 05 đều trống hẳn cung góc 65°–175°, và xe đi đúng vào đó. Ở frame 42–44 có 10–12 lỗi bỏ sót và 7–12 hộp nhãn 0 điểm mỗi frame; v1 cũng sót cả 3 frame. Không gần khoảng đứt (gần nhất là 36). Lỗi cảm biến."
+    "evidence": "Ở frame 41 xe này còn rất rõ, 2923 điểm, cách 4,5 m (góc −51°), và v2 bắt được. Sang frame 42–44, xe chạy tới góc 75°–86° thì còn 0 điểm (cách 11,6–44,2 m). Lý do là cả 15 frame 38–52 của seq 05 đều trống hẳn cung góc 65°–175° (0 điểm; f35–37 còn 786–897 điểm và f53–55 còn 803–935 điểm), và xe đi đúng vào đó. Ở frame 42–44 có 10–12 lỗi bỏ sót và 7–12 hộp nhãn 0 điểm mỗi frame; v1 cũng sót cả 3 frame. Không gần khoảng đứt (gần nhất là 36). Lỗi cảm biến."
   },
   {
     "ep": "02-miss-L1169-7",
