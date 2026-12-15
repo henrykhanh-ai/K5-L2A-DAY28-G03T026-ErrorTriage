@@ -1,4 +1,4 @@
-# Báo cáo gửi đội mô hình — Nhóm <tên>
+# Báo cáo gửi đội mô hình — Nhóm G03T026
 
 Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
 
@@ -8,40 +8,43 @@ Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số li�
 
 ## Suy giảm recall và phân loại nguyên nhân
 
-Recall gộp v1 = … (TP / số hộp nhãn), v2 = … (TP / số hộp nhãn). Chênh lệch = … điểm phần trăm.
+Recall gộp v1 = 83,38% (5683 / 6816 hộp nhãn), v2 = 79,78% (5438 / 6816 hộp nhãn). Chênh lệch = −3,59 điểm phần trăm.
+Số tái lập khớp số công bố (83,4% → 79,8%; precision 96,8% → 95,9%; IDSW 49 → 94; Frag 207 → 225). Thẻ báo cáo ghi precision giảm 1,0 điểm: số chưa làm tròn 96,83% − 95,86% = 0,97 điểm; 0,9 chỉ là hiệu của hai số đã làm tròn.
+
+So cùng hộp nhãn giữa hai bản (labels.csv dùng chung): cả hai khớp 5438, chỉ v1 khớp 245, chỉ v2 khớp 0, không bản nào khớp 1133. Toàn bộ mức giảm đến từ 245 hộp v1 khớp mà v2 không khớp: (0 − 245) / 6816 = −3,59 điểm.
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | | |
-| LBL | | |
-| SNS | | |
-| PRC | | |
+| MDL | … | 40 |
+| LBL | … | 40 |
+| SNS | … | 40 |
+| PRC | … | 40 |
 
-Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách so cùng hộp và frame giữa hai bản, cách xử lý mẫu ưu tiên loại lỗi và giả định còn lại. Ghi “chưa đủ chứng cứ để quy phần chênh lệch” khi dữ liệu chỉ hỗ trợ mô tả mẫu v2.
+Mẫu 40 episode (trên tổng 1009) ưu tiên loại id/cls/yaw/size, nên tỉ lệ nguyên nhân trong mẫu không đại diện cho toàn bộ episode. Cách quy phần chênh lệch cho từng nguyên nhân và giả định: …
 
 ## Căn cứ sửa nhãn
 
-Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã kiểm. Ghi phần chất lượng nhãn khôi phục khi coach trả kết quả.
+…
 
 ## Phát hiện
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | … | … | … | … |
+| 2 | … | … | … | … |
+| 3 | … | … | … | … |
 
 ## Recall có trọng số theo class
 
-Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+Trọng số và lý do: …
 
 | Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
 | --- | --- | --- | --- |
-| v1 | | | |
-| v2 | | | |
+| v1 | … | … | … |
+| v2 | … | … | … |
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng theo số lần đổi ID.
+So với recall thường (−3,59 điểm): … IDSW báo riêng: v1 49, v2 94 (tăng 45).
 
-## Quyết định: Release / Hold / Rework — điều kiện: …
+## Quyết định: … — điều kiện: …
 
 Chi tiết trong `ket-qua/decision.md`.
