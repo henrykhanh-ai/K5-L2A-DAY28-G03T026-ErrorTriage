@@ -40,9 +40,9 @@ Cả 9 trường hợp để HOLD vì chưa đủ bằng chứng LiDAR để s�
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
-| 1 | v2 mất khả năng phát hiện class 5 (hộp nhiều điểm, ở gần) | Class 5: 84,5% (441/522) → 44,3% (231/522); 210/245 hộp chỉ v1 khớp; ≥ 50 điểm: 96,0% → 27,2% (n=151) | Sửa phát hiện class 5; nghiệm thu recall class 5 ≥ 441/522 | RẤT CAO, chặn phát hành (đề xuất, chờ Khánh xác nhận) |
-| 2 | v2 hoán đổi ID giữa hai vật gần nhau | IDSW 49 → 94; 13 episode `id` gán MDL trong mẫu 40 | Sửa ghép track; nghiệm thu IDSW ≤ 49 | TRUNG BÌNH–CAO (đề xuất, chờ Khánh xác nhận) |
-| 3 | v2 hồi quy kích thước class 3 | 6/6 episode `size`: chiều dài v2 = 0,61–0,64 lần nhãn; v1 lệch nhãn dưới 0,25 m | Sửa hồi quy kích thước; nghiệm thu chiều dài class 3 trung vị ≥ 0,95 lần nhãn | CAO, chặn phát hành (đề xuất, chờ Khánh xác nhận) |
+| 1 | v2 mất khả năng phát hiện class 5 (hộp nhiều điểm, ở gần) | Class 5: 84,5% (441/522) → 44,3% (231/522); 210/245 hộp chỉ v1 khớp; ≥ 50 điểm: 96,0% → 27,2% (n=151) | Sửa phát hiện class 5; nghiệm thu recall class 5 ≥ 441/522 | RẤT CAO, chặn phát hành |
+| 2 | v2 hoán đổi ID giữa hai vật gần nhau | IDSW 49 → 94; 13 episode `id` gán MDL trong mẫu 40 | Sửa ghép track; nghiệm thu IDSW ≤ 49 | TRUNG BÌNH–CAO |
+| 3 | v2 hồi quy kích thước class 3 | 6/6 episode `size`: chiều dài v2 = 0,61–0,64 lần nhãn; v1 lệch nhãn dưới 0,25 m | Sửa hồi quy kích thước; nghiệm thu chiều dài class 3 trung vị ≥ 0,95 lần nhãn | CAO, chặn phát hành |
 
 **Phát hiện 1 — recall class 5 (ưu tiên RẤT CAO, chặn phát hành).** Recall class 5 giảm từ 441/522 = 84,5% xuống 231/522 = 44,3%. Class này mất 210 trong tổng 245 lần khớp bị giảm (86%), dù chỉ chiếm 522/6816 hộp nhãn (7,7%). Ở khoảng cách dưới 30 m và có từ 20 điểm LiDAR, v1 khớp 198/208 hộp còn v2 chỉ 53/208, nên thiếu điểm không giải thích được phần lớn mức giảm này.
 
@@ -50,13 +50,11 @@ Cả 9 trường hợp để HOLD vì chưa đủ bằng chứng LiDAR để s�
 
 **Phát hiện 3 — chiều dài class 3 (ưu tiên CAO, chặn phát hành).** v2 dự đoán chiều dài xe lớn chỉ bằng khoảng 62% nhãn (trung vị 0,619; v1 là 0,998), tức ngắn hơn khoảng 4,4 m. Lỗi có ở 125/125 hộp đã khớp, trên 30 track và cả 5 sequence, trong khi chiều rộng vẫn đúng. Recall không thấy lỗi này vì cả hai bản đều khớp 125/155 hộp ở IoU 0,3. Ở IoU 0,7, v1 khớp 124 hộp còn v2 khớp 0. Hộp ngắn hơn thật có thể làm xe thu đánh giá sai khoảng trống quanh xe lớn.
 
-*Mức ưu tiên trên là đề xuất của Loan, chưa được Khánh xác nhận chính thức.*
-
 ## Recall có trọng số theo class
 
 Trọng số theo class 1–5 = (1, 1, 1, 2, 3), dùng cùng một bộ cho v1 và v2. 
 
-Lý do chọn trọng số: class 5 (người đi bộ) có trọng số 3 vì không có lớp vỏ bảo vệ, nên bỏ sót có thể gây hậu quả nặng nhất. Class 4 (xe hai bánh) có trọng số 2 vì người đi xe cũng dễ bị thương nhưng di chuyển theo làn dễ đoán hơn. Class 1–3 là ô tô và xe lớn, có trọng số 1. Với cùng bộ trọng số, recall giảm từ 7672/9180 = 83,57% (v1) xuống 6993/9180 = 76,18% (v2), tức giảm 7,40 điểm. Recall thường chỉ giảm 3,59 điểm (83,38% xuống 79,78%), nên che bớt mức suy giảm ở nhóm dễ bị thương. Trọng số là lựa chọn của nhóm, nhưng kết luận không phụ thuộc vào nó: với (1,1,1,2,2), recall vẫn giảm 5,4 điểm. *(Nguồn: decision.md; trọng số do nhóm chọn)*
+Lý do chọn trọng số: class 5 (người đi bộ) có trọng số 3 vì không có lớp vỏ bảo vệ, nên bỏ sót có thể gây hậu quả nặng nhất. Class 4 (xe hai bánh) có trọng số 2 vì người đi xe cũng dễ bị thương nhưng di chuyển theo làn dễ đoán hơn. Class 1–3 là ô tô và xe lớn, có trọng số 1. Tên class do nhóm suy từ kích thước trung vị của hộp nhãn; gói dữ liệu không ghi tên class. Với cùng bộ trọng số, recall giảm từ 7672/9180 = 83,57% (v1) xuống 6993/9180 = 76,18% (v2), tức giảm 7,40 điểm. Recall thường chỉ giảm 3,59 điểm (83,38% xuống 79,78%), nên che bớt mức suy giảm ở nhóm dễ bị thương. Trọng số là lựa chọn của nhóm, nhưng kết luận không phụ thuộc vào nó: với (1,1,1,2,2), recall vẫn giảm 5,4 điểm. *(Nguồn: decision.md; trọng số do nhóm chọn)*
 
 | Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
 | --- | --- | --- | --- |
